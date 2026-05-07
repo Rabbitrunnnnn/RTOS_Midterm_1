@@ -1,0 +1,9 @@
+build/
+*.o
+*.elf
+*.bin
+*.map
+.cursor/
+.vscode/
+.DS_Store
+Thumbs.db
