@@ -22,7 +22,7 @@ SRCS := \
 
 OBJS := $(patsubst %.c,build/%.o,$(SRCS))
 
-.PHONY: all clean run
+.PHONY: all clean run run-gui
 
 all: build/$(TARGET).elf build/$(TARGET).bin
 
@@ -39,6 +39,9 @@ build/$(TARGET).bin: build/$(TARGET).elf
 
 run: build/$(TARGET).elf
 	qemu-system-arm -machine lm3s6965evb -nographic -kernel $<
+
+run-gui: build/$(TARGET).elf
+	qemu-system-arm -machine lm3s6965evb -serial stdio -kernel $<
 
 clean:
 	$(RM) -r build/*

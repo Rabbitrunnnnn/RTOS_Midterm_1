@@ -51,6 +51,7 @@ __attribute__((naked)) void SVC_Handler(void) {
 
 __attribute__((naked)) void PendSV_Handler(void) {
     __asm volatile(
+        "mov r12, lr                     \n"
         "mrs r0, psp                    \n"
         "ldr r3, =g_current_tcb         \n"
         "ldr r2, [r3]                   \n"
@@ -64,6 +65,7 @@ __attribute__((naked)) void PendSV_Handler(void) {
         "ldr r1, [r2]                   \n"
         "ldmia r1!, {r4-r11}            \n"
         "msr psp, r1                    \n"
+        "mov lr, r12                    \n"
         "bx lr                          \n");
 }
 
